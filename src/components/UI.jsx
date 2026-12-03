@@ -27,7 +27,13 @@ export function PackageCard({ item }) {
 
 export function ServiceCard({ service, index }) {
   const Icon = serviceIcons[service.icon]
-  return <Link to={`/services/${service.id}`} className="service-card"><div className="service-card-top"><span className="service-icon"><Icon size={25} strokeWidth={1.4} /></span><span>{String(index + 1).padStart(2, '0')}</span></div><h3>{service.name}</h3><p>{service.description}</p><ArrowUpRight className="service-arrow" size={20} /></Link>
+  return <Link to={`/services/${service.id}`} className="service-card">
+    <div className="service-card-image"><img src={service.image} alt={service.imageAlt} loading="lazy" width="1200" height="675" /></div>
+    <div className="service-card-content">
+      <div className="service-card-top"><span className="service-icon"><Icon size={25} strokeWidth={1.4} /></span><span>{String(index + 1).padStart(2, '0')}</span></div>
+      <h3>{service.name}</h3><p>{service.description}</p><ArrowUpRight className="service-arrow" size={20} />
+    </div>
+  </Link>
 }
 
 export function FinalCTA() {

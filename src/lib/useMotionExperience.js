@@ -6,7 +6,7 @@ import Lenis from 'lenis'
 gsap.registerPlugin(ScrollTrigger)
 
 const cardGrids = '.destinations-grid, .packages-grid, .services-grid, .moments-grid, .values-grid, .reviews-grid, .highlights-grid, .service-feature-grid, .hotels-grid, .gallery-grid, .about-purpose'
-const maskedImages = '.destination-card img, .package-image img, .moments-grid img, .hotel-card > img, .gallery-item img'
+const maskedImages = '.destination-card img, .package-image img, .service-card-image img, .moments-grid img, .hotel-card > img, .gallery-item img'
 const parallaxImages = '.about-photo img, .philosophy-main, .detail-hero > img'
 
 export default function useMotionExperience(mainRef, pathname) {
