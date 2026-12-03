@@ -1,9 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, MapPin, CalendarDays, Heart, UsersRound, Sparkles, Check, MoveUpRight, Quote } from 'lucide-react'
 import { business, destinations, packages, services, testimonials } from '../data/site.js'
 import { DestinationCard, PackageCard, ServiceCard, SectionHeading, WhatsAppLink, FinalCTA } from '../components/UI.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const heroSlides = [
   { src: '/images/hero-coast.webp', alt: 'A lush island curving around a turquoise lagoon', label: 'THE GREAT ESCAPE' },
@@ -37,6 +41,34 @@ export default function Home() {
   const [activeHeroImage, setActiveHeroImage] = useState(0)
   const heroRef = useRef(null)
   const visiblePackages = packages.filter(item => category === 'All trips' || item.tags.includes(category)).slice(0, 3)
+
+  useLayoutEffect(() => {
+    const hero = heroRef.current
+    if (!hero) return undefined
+    const media = gsap.matchMedia()
+
+    media.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 761px)' }, ({ conditions }) => {
+      if (!conditions.motion) return undefined
+      const context = gsap.context(() => {
+        const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
+        timeline
+          .from('.hero-eyebrow', { autoAlpha: 0, y: 16, duration: 0.65 })
+          .from('.hero-content h1', { autoAlpha: 0, y: 40, clipPath: 'inset(0 0 100% 0)', duration: 1.1, clearProps: 'clipPath,transform,opacity,visibility' }, '-=0.34')
+          .from('.hero-content > p', { autoAlpha: 0, y: 24, duration: 0.8 }, '-=0.62')
+          .from('.hero .button-row > *', { autoAlpha: 0, y: 20, duration: 0.7, stagger: 0.12, clearProps: 'transform,opacity,visibility' }, '-=0.48')
+          .from('.hero-postcard, .hero-side-note, .hero-scroll', { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.1 }, '-=0.38')
+
+        if (conditions.desktop) {
+          gsap.fromTo('.hero-image',
+            { scale: 1.04, yPercent: 0 },
+            { scale: 1.15, yPercent: 2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 1 } })
+        }
+      }, hero)
+      return () => context.revert()
+    })
+
+    return () => media.revert()
+  }, [])
 
   useEffect(() => {
     const hero = heroRef.current
