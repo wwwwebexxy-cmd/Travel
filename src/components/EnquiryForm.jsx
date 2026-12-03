@@ -1,15 +1,29 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { business } from '../data/site.js';
-import { buildEnquiryMessage, buildWhatsAppUrl, getFields, serviceOptions, validateEnquiry } from '../lib/enquiry.js';
+import { buildEnquiryMessage, buildWhatsAppUrl, enquiryOptions, getFields, validateEnquiry } from '../lib/enquiry.js';
 
 function todayString() {
   const date = new Date();
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-export default function EnquiryForm({ initialService = 'Tour packages', initialDestination = '', initialPackage = '' }) {
-  const [service, setService] = useState(serviceOptions.includes(initialService) ? initialService : serviceOptions[0]);
+const legacyServiceLabels = {
+  'Tour packages': 'Holiday Packages and Customized Tours',
+  Flights: 'International and Domestic Flight Bookings',
+  'Hotels & resorts': 'Hotel Reservations Worldwide',
+  'Custom trips': 'Holiday Packages and Customized Tours',
+  'Visa assistance': 'Visa Assistance and Documentation',
+  Transportation: 'Airport Transfers',
+};
+
+function resolveServiceLabel(service) {
+  if (enquiryOptions.includes(service)) return service;
+  return legacyServiceLabels[service] ?? enquiryOptions[2];
+}
+
+export default function EnquiryForm({ initialService = 'Holiday Packages and Customized Tours', initialDestination = '', initialPackage = '' }) {
+  const [service, setService] = useState(resolveServiceLabel(initialService));
   const [values, setValues] = useState({ destination: initialDestination, packageName: initialPackage });
   const [errors, setErrors] = useState({});
   const [readyUrl, setReadyUrl] = useState('');
@@ -18,7 +32,7 @@ export default function EnquiryForm({ initialService = 'Tour packages', initialD
   const placeholderContact = !business.whatsapp || /^0+$/.test(business.whatsapp.replace(/\D/g, ''));
 
   useEffect(() => {
-    setService(serviceOptions.includes(initialService) ? initialService : serviceOptions[0]);
+    setService(resolveServiceLabel(initialService));
     setValues((previous) => ({ name: previous.name ?? '', email: previous.email ?? '', destination: initialDestination, packageName: initialPackage }));
     setErrors({});
     setReadyUrl('');
@@ -92,7 +106,7 @@ export default function EnquiryForm({ initialService = 'Tour packages', initialD
         <div className="form-field full-width">
           <label htmlFor={`${id}-service`}>What can we help you with?</label>
           <select id={`${id}-service`} name="service" value={service} onChange={changeService}>
-            {serviceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+            {enquiryOptions.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         </div>
         {renderField({ name: 'name', label: 'Your name', placeholder: 'Full name', autoComplete: 'name' })}

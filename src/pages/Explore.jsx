@@ -5,9 +5,24 @@ import { business, destinations, packages, services, hotels, testimonials, sampl
 import { PageHeading, DestinationCard, PackageCard, ServiceCard, SectionHeading, FinalCTA, WhatsAppLink, EmptyState, serviceIcons } from '../components/UI.jsx'
 
 export function About() {
-  return <><PageHeading eyebrow="HELLO, FELLOW EXPLORER" title={<>The world is wonderful.<br /><em>Let’s go find it.</em></>} description="We’re here for the curious souls, the slow mornings, and the journeys that stay with you long after you’re home." /><section className="container about-story"><div className="about-photo"><img src="/images/hero-coast.webp" alt="An imagined tropical coastline with clear water and a sweeping beach" /><span className="image-tag">A little more elsewhere.</span></div><div className="about-story-copy"><span className="eyebrow"><i />OUR PHILOSOPHY</span><h2>Good travel starts<br />with <em>listening.</em></h2><p>{business.introduction}</p><p>Our approach is simple: thoughtful ideas, honest conversations and helpful support with the details. From flights and stays to a whole new adventure, it all starts with what matters to you.</p><p className="sample-caption">Editable company introduction. Add your business story and verified details here.</p><WhatsAppLink /></div></section><section className="container section-space"><SectionHeading eyebrow="WHAT MATTERS TO US" title={<>A journey that <em>feels right.</em></>} /><div className="values-grid">{[[Compass, 'Curiosity comes first', 'There is no single right way to travel. We make room for your interests, your ideas and your pace.'], [Heart, 'Personal by nature', 'We start with a conversation, then build a plan that reflects what you want from your time away.'], [MessageCircle, 'Clarity at every step', 'Ask questions, explore the details and confirm arrangements together before making a booking.']].map(([Icon, title, text]) => <article className="value-card" key={title}><Icon size={29} strokeWidth={1.3} /><h3>{title}</h3><p>{text}</p></article>)}</div></section><FinalCTA /></>
+  return <>
+    <PageHeading eyebrow="TRAVRAYS TOURS & TRAVELS" title={<>Your Journey,<br /><em>Our Commitment.</em></>} description={business.introduction} />
+    <section className="container about-story">
+      <div className="about-photo"><img src="/images/hero-coast.webp" alt="A coastal landscape representing worldwide travel inspiration" /><span className="image-tag">TravRays Tours & Travels</span></div>
+      <div className="about-story-copy"><span className="eyebrow"><i />TRAVEL MANAGEMENT, MADE PERSONAL</span><h2>Reliable travel.<br /><em>Personal support.</em></h2><p>{business.specialties}</p><p>{business.commitment}</p><WhatsAppLink /></div>
+    </section>
+    <section className="container section-space about-purpose" aria-label="Our mission and vision">
+      <article className="value-card"><Compass size={29} strokeWidth={1.3} /><span className="eyebrow">OUR MISSION</span><p>{business.mission}</p></article>
+      <article className="value-card"><Heart size={29} strokeWidth={1.3} /><span className="eyebrow">OUR VISION</span><p>{business.vision}</p></article>
+    </section>
+    <section className="container section-space about-reasons">
+      <SectionHeading eyebrow="WHY CHOOSE TRAVRAYS?" title={<>Your journey.<br /><em>Our commitment.</em></>} />
+      <div className="values-grid">{business.whyChoose.map(reason => <article className="value-card" key={reason}><Check size={24} strokeWidth={1.5} /><h3>{reason}</h3></article>)}</div>
+      <p className="company-signoff">TravRays Tours & Travels - Making Every Journey Memorable!</p>
+    </section>
+    <FinalCTA />
+  </>
 }
-
 export function Destinations() {
   const [category, setCategory] = useState('All places')
   return <><PageHeading eyebrow="A WORLD WAITING FOR YOU" title={<>Find your kind<br />of <em>somewhere.</em></>} description="Follow the coastline. Head for the hills. Get a little lost in a new city. Start with a place that speaks to you." /><section className="container section-bottom"><div className="filter-row">{['All places', 'Domestic', 'International'].map(item => <button className={`filter-pill ${category === item ? 'active' : ''}`} aria-pressed={category === item} key={item} onClick={() => setCategory(item)}>{item}</button>)}</div><div className="destinations-grid destinations-page-grid">{destinations.filter(item => category === 'All places' || item.category === category).map((destination, index) => <DestinationCard key={destination.id} destination={destination} index={index} />)}</div><p className="sample-caption">Editable destination inspiration. Experiences and photography are illustrative; your plans are confirmed through your enquiry.</p></section><FinalCTA /></>
@@ -42,7 +57,7 @@ export function PackageDetail() {
 }
 
 export function Services() {
-  return <><PageHeading eyebrow="EVERY LITTLE DETAIL" title={<>The world is yours.<br /><em>Let’s connect the dots.</em></>} description="Flights, stays, sightseeing and everything in between. Explore the ways we can help bring your travel plans together." /><section className="container section-bottom"><div className="services-grid service-overview">{services.map((service, index) => <ServiceCard key={service.id} service={service} index={index} />)}</div></section><FinalCTA /></>
+  return <><PageHeading eyebrow="TRAVRAYS TOURS & TRAVELS" title={<>Our Services<em>.</em></>} description="International and domestic flights, hotels, holiday packages, visa assistance, insurance, transfers, sightseeing, corporate and group travel, and B2B solutions." /><section className="container section-bottom"><div className="services-grid service-overview">{services.map((service, index) => <ServiceCard key={service.id} service={service} index={index} />)}</div></section><FinalCTA /></>
 }
 
 export function ServiceDetail() {

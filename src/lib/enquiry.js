@@ -7,6 +7,28 @@ export const serviceOptions = [
   'Transportation',
 ];
 
+export const enquiryOptions = [
+  'International and Domestic Flight Bookings',
+  'Hotel Reservations Worldwide',
+  'Holiday Packages and Customized Tours',
+  'Visa Assistance and Documentation',
+  'Travel Insurance',
+  'Airport Transfers',
+  'Sightseeing and Activities Tickets',
+  'Corporate and Group Travel Services',
+  'B2B Travel Solutions',
+];
+
+const serviceFormAliases = {
+  'International and Domestic Flight Bookings': 'Flights',
+  'Hotel Reservations Worldwide': 'Hotels & resorts',
+  'Holiday Packages and Customized Tours': 'Tour packages',
+  'Visa Assistance and Documentation': 'Visa assistance',
+  'Travel Insurance': 'Custom trips',
+  'Airport Transfers': 'Transportation',
+  'Sightseeing and Activities Tickets': 'Custom trips',
+};
+
 const dateField = { name: 'travelDate', label: 'Travel date', type: 'date' };
 const destinationField = { name: 'destination', label: 'Destination', placeholder: 'Where would you love to go?' };
 const travellerField = { name: 'travellers', label: 'Travellers', type: 'number', placeholder: 'Number of people' };
@@ -54,10 +76,30 @@ const fieldsByService = {
   ],
 };
 
+const additionalFieldsByService = {
+  'Travel Insurance': [
+    { name: 'destination', label: 'Destination', placeholder: 'Where are you travelling?' },
+    { name: 'travelDate', label: 'Departure date', type: 'date' },
+    { name: 'returnDate', label: 'Return date', type: 'date' },
+    travellerField,
+  ],
+  'Corporate and Group Travel Services': [
+    { name: 'organization', label: 'Company or group name', placeholder: 'Company, school or group' },
+    destinationField,
+    { ...dateField, label: 'Preferred travel date' },
+    travellerField,
+  ],
+  'B2B Travel Solutions': [
+    { name: 'organization', label: 'Business or agency name', placeholder: 'Your company name' },
+    { name: 'contactRole', label: 'Your role', placeholder: 'Your role or team' },
+    { name: 'serviceInterest', label: 'Services of interest', type: 'textarea', placeholder: 'Tell us which travel services you would like to discuss.', wide: true },
+  ],
+};
+
 const clean = (value) => String(value ?? '').trim();
 
 export function getFields(service) {
-  return fieldsByService[service] ?? [];
+  return additionalFieldsByService[service] ?? fieldsByService[serviceFormAliases[service] ?? service] ?? [];
 }
 
 function localDateString(date) {
@@ -72,7 +114,7 @@ function isCalendarDate(value) {
 
 export function validateEnquiry(service, values = {}) {
   const errors = {};
-  if (!serviceOptions.includes(service)) errors.service = 'Choose one of our travel services.';
+  if (!serviceOptions.includes(service) && !enquiryOptions.includes(service)) errors.service = 'Choose one of our travel services.';
   if (!clean(values.name)) errors.name = 'Please enter your name.';
   const email = clean(values.email);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -95,7 +137,8 @@ export function validateEnquiry(service, values = {}) {
     }
   }
 
-  if (service === 'Hotels & resorts' && !errors.checkIn && !errors.checkOut && clean(values.checkOut) <= clean(values.checkIn)) {
+  const serviceForm = serviceFormAliases[service] ?? service;
+  if (serviceForm === 'Hotels & resorts' && !errors.checkIn && !errors.checkOut && clean(values.checkOut) <= clean(values.checkIn)) {
     errors.checkOut = 'Check-out must be after your check-in date.';
   }
   return errors;

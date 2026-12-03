@@ -1,13 +1,33 @@
-// Replace these provisional details with the business's own identity before launch.
+// Business identity and verified contact details supplied by TravRays.
 export const business = {
-  name: 'Elsewhere', tagline: 'Travel, at your pace',
-  whatsapp: '000000000000', phone: '[Phone Number]', email: '[Email Address]',
-  address: '[Business Address]', hours: '[Business Hours]',
-  isPlaceholder: true,
-  social: [], // { label: 'Instagram', url: 'https://...' }
-  introduction: 'We believe a good journey starts with a good conversation. Tell us what you love, how you like to travel, and the places you dream of. We will help bring the pieces together, at a pace that feels like you.',
+  name: 'TravRays Tours & Travels',
+  tagline: 'Your Journey, Our Commitment',
+  whatsapp: '+971502108485',
+  phone: '+91 8547046526',
+  phones: [
+    { label: 'India', value: '+91 8547046526' },
+    { label: 'UAE', value: '+971 50 210 8485' },
+  ],
+  email: '',
+  address: 'N.P 16/657, Nedumpana P.O., Muttakkavu, Thrikkovilvattom, Kollam, Kerala - 691576, India.',
+  mapUrl: 'https://share.google/uHeTDAEs3quyNjf2F',
+  hours: '',
+  isPlaceholder: false,
+  social: [],
+  introduction: 'TravRays Tours & Travels is a customer-focused travel management company based in India and UAE, dedicated to providing reliable, affordable, and hassle-free travel solutions worldwide.',
+  specialties: 'We specialize in international flight bookings, holiday packages, hotel reservations, visa assistance, travel insurance, sightseeing activities, and customized travel arrangements.',
+  commitment: 'With a strong commitment to customer satisfaction, we work with trusted airline and travel partners to provide convenient travel services for individuals, families, and corporate clients.',
+  mission: 'To provide dependable, affordable, and quality travel services while building long-term relationships with our customers and business partners.',
+  vision: 'To become a trusted global travel partner, recognized for excellent service, innovation, and customer satisfaction.',
+  whyChoose: [
+    'Competitive travel fares',
+    'Professional customer support',
+    'Worldwide travel solutions',
+    'Reliable travel partnerships',
+    'Personalized travel assistance',
+    'Commitment to customer satisfaction',
+  ],
 }
-
 export const destinations = [
   { id: 'bali', name: 'Bali', country: 'Indonesia', category: 'International', mood: 'Island time, your way', image: '/images/bali.webp', alt: 'Lush green rice terraces on a tropical hillside', description: 'Slow mornings, green valleys and a little ocean air. Explore an island-inspired journey with room to wander.', highlights: ['Ubud countryside', 'Coastal sunsets', 'Temple architecture'], vibe: 'Culture & coast' },
   { id: 'kerala', name: 'Kerala', country: 'India', category: 'Domestic', mood: 'Take the scenic route', image: '/images/kerala.webp', alt: 'Palm-lined backwaters in Kerala', description: 'Follow palm-fringed waterways and winding hill roads. A gentle escape inspired by the landscapes of southern India.', highlights: ['Backwater experiences', 'Tea country', 'Local food discoveries'], vibe: 'Naturally slow' },
@@ -27,12 +47,15 @@ export const packages = [
 ]
 
 export const services = [
-  { id: 'tour-packages', name: 'Tour packages', icon: 'compass', description: 'Thoughtful getaways, built around your kind of travel.', intro: 'Find the right starting point for your next holiday. Explore domestic, international, family and honeymoon ideas, then adapt the pace and experiences together.', items: ['Domestic tours', 'International tours', 'Family holidays', 'Honeymoon escapes'], form: 'Tour packages' },
-  { id: 'flights', name: 'Flight tickets', icon: 'plane', description: 'From your first take-off to your flight back home.', intro: 'Share your route, dates and passenger details to request help with domestic or international flight options. Fares, baggage and conditions are confirmed separately during your enquiry.', items: ['Domestic flight enquiries', 'International flight enquiries', 'One-way and return options', 'Route and date preferences'], form: 'Flights' },
-  { id: 'hotels', name: 'Hotels & resorts', icon: 'hotel', description: 'A place to stay. A reason to linger a little longer.', intro: 'Tell us where you want to wake up, the kind of stay you enjoy and who is coming along. We will help you explore hotel and resort options that fit your plans.', items: ['Hotel reservations', 'Resort stay enquiries', 'Room and guest preferences', 'Amenity requests'], form: 'Hotels & resorts' },
-  { id: 'custom-trips', name: 'Holidays & sightseeing', icon: 'sun', description: 'More of what you love. Nothing that you don’t.', intro: 'Build a trip around your own interests. From a quiet day of sightseeing to a group holiday, start with your ideas and leave room for the unexpected.', items: ['Customized holidays', 'Group tour enquiries', 'Sightseeing arrangements', 'Flexible travel interests'], form: 'Custom trips' },
-  { id: 'visa', name: 'Visa assistance', icon: 'file', description: 'A helping hand with the details before you go.', intro: 'Request guidance on travel documentation and the visa application process for your destination. Requirements and decisions are set by the relevant authorities; assistance does not guarantee an approval.', items: ['Visa processing assistance', 'Document preparation guidance', 'Destination-specific enquiries', 'Application process support'], form: 'Visa assistance' },
-  { id: 'transportation', name: 'Getting around', icon: 'car', description: 'Smooth connections, wherever the journey takes you.', intro: 'Plan the journeys between the highlights. Share your pickup, drop-off and group size to enquire about the right vehicle for your route.', items: ['Airport pickup and drop', 'Car rental enquiries', 'Travel bus arrangements', 'Private transfer requests'], form: 'Transportation' },
+  { id: 'flights', name: 'International and Domestic Flight Bookings', icon: 'plane', description: 'International and domestic flight bookings with competitive fares.', intro: 'TravRays supports international and domestic flight enquiries for individuals, families, and corporate clients.', items: ['International flight bookings', 'Domestic flight bookings'], form: 'International and Domestic Flight Bookings' },
+  { id: 'hotels', name: 'Hotel Reservations Worldwide', icon: 'hotel', description: 'Hotel reservations worldwide for your travel plans.', intro: 'Tell us your destination, dates, and stay preferences to enquire about hotel reservations worldwide.', items: ['Hotel reservations worldwide', 'Stay preferences and travel dates'], form: 'Hotel Reservations Worldwide' },
+  { id: 'tour-packages', name: 'Holiday Packages and Customized Tours', icon: 'compass', description: 'Holiday packages and customized tours shaped around your preferences.', intro: 'Explore holiday packages or share your interests, dates, and destination ideas for a customized tour enquiry.', items: ['Holiday packages', 'Customized tours'], form: 'Holiday Packages and Customized Tours' },
+  { id: 'visa', name: 'Visa Assistance and Documentation', icon: 'file', description: 'Visa assistance and documentation guidance for your travel plans.', intro: 'Request assistance with visa documentation for your planned destination. Requirements and decisions are set by the relevant authorities; assistance does not guarantee approval.', items: ['Visa assistance', 'Documentation guidance'], form: 'Visa Assistance and Documentation' },
+  { id: 'travel-insurance', name: 'Travel Insurance', icon: 'file', description: 'Travel insurance assistance for individuals, families, and groups.', intro: 'Share your destination and travel dates to enquire about travel insurance options.', items: ['Travel insurance enquiries', 'Destination and travel-date details'], form: 'Travel Insurance' },
+  { id: 'transportation', name: 'Airport Transfers', icon: 'car', description: 'Airport transfers to connect the different parts of your journey.', intro: 'Share your pickup, drop-off, travel date, and group size to enquire about airport transfers.', items: ['Airport transfers', 'Pickup and drop-off details'], form: 'Airport Transfers' },
+  { id: 'sightseeing-activities', name: 'Sightseeing and Activities Tickets', icon: 'sun', description: 'Sightseeing activities and tickets for your trip.', intro: 'Tell us where you are travelling and which sightseeing activities you would like to explore.', items: ['Sightseeing activities', 'Activities tickets'], form: 'Sightseeing and Activities Tickets' },
+  { id: 'corporate-group-travel', name: 'Corporate and Group Travel Services', icon: 'plane', description: 'Travel services for corporate clients and groups.', intro: 'Share your destination, dates, and group requirements to discuss corporate or group travel arrangements.', items: ['Corporate travel services', 'Group travel services'], form: 'Corporate and Group Travel Services' },
+  { id: 'b2b-travel-solutions', name: 'B2B Travel Solutions', icon: 'compass', description: 'Travel solutions for business-to-business enquiries.', intro: 'Contact TravRays to discuss B2B travel requirements and potential service arrangements.', items: ['B2B travel solutions', 'Business partner enquiries'], form: 'B2B Travel Solutions' },
 ]
 
 export const hotels = [
