@@ -71,3 +71,14 @@ All eight assets were opened and visually inspected; Pillow verified each WebP f
 - Local asset: `public/images/friends.webp`
 - Photo page: https://unsplash.com/photos/people-walking-on-green-grass-field-during-daytime-vIluu0IH6Ps
 - Exact download URL: https://images.unsplash.com/photo-1629185752152-fe65698ddee4?auto=format&fit=crop&w=1000&q=82&fm=webp
+
+## New tour package artwork
+
+The following illustrative images were generated for the Goa, Singapore, Vietnam, and custom family sample package cards, then converted to 1200 x 800 WebP at quality 80. They are visual representations of travel ideas, not photographs of a confirmed itinerary or accommodation.
+
+- `public/images/package-goa.webp`: Goa coastline, palms, beach, and fishing boats. Prompt: photorealistic travel editorial view of a serene Goa beach in warm afternoon light, wide crop-safe composition, no people, text, logo, or watermark.
+- `public/images/package-singapore.webp`: Gardens by the Bay Supertrees and Marina Bay skyline. Prompt: photorealistic travel editorial view of Singapore's Supertree Grove at blue hour, wide crop-safe composition, no prominent people, text, logo, or watermark.
+- `public/images/package-vietnam.webp`: Hoi An riverside and lantern-lit historic buildings. Prompt: photorealistic travel editorial view of Hoi An at early evening, wide crop-safe composition, no prominent people, text, logo, or watermark.
+- `public/images/package-family.webp`: Family walking together on a quiet beach. Prompt: photorealistic travel editorial view of two adults and two children seen from behind on a beach in soft morning light, location-neutral wide crop-safe composition, no text, logo, or watermark.
+
+Destination themes were checked against [Goa Tourism](https://goa-tourism.com/siteseeing/fort-aguada/), [Visit Singapore](https://www.visitsingapore.com/neighbourhood/featured-neighbourhood/marina-bay/gardens-by-the-bay/), and [Vietnam Tourism](https://vietnam.travel/things-to-do/da-nang-travel-guides/). Package itineraries remain illustrative and require confirmation during enquiry.

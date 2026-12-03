@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, MapPin, CalendarDays, Heart, UsersRound, Sparkles, Check, MoveUpRight, Quote } from 'lucide-react'
-import { business, destinations, packages, services, testimonials } from '../data/site.js'
+import { business, destinations, packages, packageDestinations, services, testimonials } from '../data/site.js'
 import { DestinationCard, PackageCard, ServiceCard, SectionHeading, WhatsAppLink, FinalCTA } from '../components/UI.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
 
@@ -19,7 +19,7 @@ function TripFinder() {
   const [destination, setDestination] = useState('')
   const [style, setStyle] = useState('')
   const navigate = useNavigate()
-  return <form className="trip-finder" onSubmit={event => { event.preventDefault(); navigate(`/packages?${new URLSearchParams({ destination, category: style })}`) }}><div className="finder-intro"><Compass size={31} strokeWidth={1.2} /><span>Planning a trip?<strong>Find a holiday package.</strong></span></div><label className="finder-field"><MapPin size={19} /><span>DESTINATION<select aria-label="Choose a destination" value={destination} onChange={event => setDestination(event.target.value)}><option value="">Choose a destination</option>{destinations.map(item => <option key={item.id}>{item.name}</option>)}</select></span></label><label className="finder-field"><CalendarDays size={19} /><span>TRIP TYPE<select aria-label="Choose a trip type" value={style} onChange={event => setStyle(event.target.value)}><option value="">All trip types</option>{['Domestic', 'International', 'Family', 'Honeymoon'].map(item => <option key={item}>{item}</option>)}</select></span></label><button className="button button-primary" type="submit">Find packages<ArrowUpRight size={20} /></button></form>
+  return <form className="trip-finder" onSubmit={event => { event.preventDefault(); navigate(`/packages?${new URLSearchParams({ destination, category: style })}`) }}><div className="finder-intro"><Compass size={31} strokeWidth={1.2} /><span>Planning a trip?<strong>Find a holiday package.</strong></span></div><label className="finder-field"><MapPin size={19} /><span>DESTINATION<select aria-label="Choose a destination" value={destination} onChange={event => setDestination(event.target.value)}><option value="">Choose a destination</option>{packageDestinations.map(item => <option key={item}>{item}</option>)}</select></span></label><label className="finder-field"><CalendarDays size={19} /><span>TRIP TYPE<select aria-label="Choose a trip type" value={style} onChange={event => setStyle(event.target.value)}><option value="">All trip types</option>{['Domestic', 'International', 'Family', 'Honeymoon'].map(item => <option key={item}>{item}</option>)}</select></span></label><button className="button button-primary" type="submit">Find packages<ArrowUpRight size={20} /></button></form>
 }
 
 function HeroScrollShowcase({ activeHeroImage, heroRef }) {
@@ -40,7 +40,7 @@ export default function Home() {
   const [category, setCategory] = useState('All trips')
   const [activeHeroImage, setActiveHeroImage] = useState(0)
   const heroRef = useRef(null)
-  const visiblePackages = packages.filter(item => category === 'All trips' || item.tags.includes(category)).slice(0, 3)
+  const visiblePackages = packages.filter(item => category === 'All trips' || item.tags.includes(category)).slice(0, category === 'Family' ? 4 : 3)
 
   useLayoutEffect(() => {
     const hero = heroRef.current
