@@ -36,8 +36,8 @@ export function ServiceCard({ service, index }) {
   </Link>
 }
 
-export function FinalCTA() {
-  return <section className="final-cta container"><div className="cta-orbit" aria-hidden="true"><Sun size={130} strokeWidth={0.6} /></div><div><span className="eyebrow">THE WORLD IS STILL FULL OF FIRSTS</span><h2>Where shall we <em>go next?</em></h2><p>A place you’ve dreamed of. A feeling you’ve missed. Let’s start there.</p></div><Link to="/contact" className="button button-cream">Let’s plan your trip<ArrowUpRight size={19} /></Link></section>
+export function FinalCTA({ eyebrow = 'THE WORLD IS STILL FULL OF FIRSTS', title = <>Where shall we <em>go next?</em></>, description = 'A place you’ve dreamed of. A feeling you’ve missed. Let’s start there.', buttonText = 'Let’s plan your trip' }) {
+  return <section className="final-cta container"><div className="cta-orbit" aria-hidden="true"><Sun size={130} strokeWidth={0.6} /></div><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2><p>{description}</p></div><Link to="/contact" className="button button-cream">{buttonText}<ArrowUpRight size={19} /></Link></section>
 }
 
 export function EmptyState({ reset }) {
