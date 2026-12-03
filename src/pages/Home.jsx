@@ -1,9 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, MapPin, CalendarDays, Heart, UsersRound, Sparkles, Check, MoveUpRight, Quote } from 'lucide-react'
 import { destinations, packages, services, testimonials } from '../data/site.js'
 import { DestinationCard, PackageCard, ServiceCard, SectionHeading, WhatsAppLink, FinalCTA } from '../components/UI.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
+
+const heroSlides = [
+  { src: '/images/hero-coast.webp', alt: 'A lush island curving around a turquoise lagoon', label: 'THE GREAT ESCAPE' },
+  { src: '/images/maldives.webp', alt: 'Overwater villas above a clear tropical sea', label: 'ISLAND DAYS' },
+  { src: '/images/kerala.webp', alt: 'A quiet palm-lined waterway in Kerala', label: 'SLOWER MOMENTS' },
+]
 
 function TripFinder() {
   const [destination, setDestination] = useState('')
@@ -12,11 +18,56 @@ function TripFinder() {
   return <form className="trip-finder" onSubmit={event => { event.preventDefault(); navigate(`/packages?${new URLSearchParams({ destination, category: style })}`) }}><div className="finder-intro"><Compass size={31} strokeWidth={1.2} /><span>A little inspiration?<strong>Find your kind of escape.</strong></span></div><label className="finder-field"><MapPin size={19} /><span>WHERE TO?<select aria-label="Choose a destination" value={destination} onChange={event => setDestination(event.target.value)}><option value="">Somewhere wonderful</option>{destinations.map(item => <option key={item.id}>{item.name}</option>)}</select></span></label><label className="finder-field"><CalendarDays size={19} /><span>YOUR TRAVEL STYLE<select aria-label="Choose a travel style" value={style} onChange={event => setStyle(event.target.value)}><option value="">A little bit of everything</option>{['Domestic', 'International', 'Family', 'Honeymoon'].map(item => <option key={item}>{item}</option>)}</select></span></label><button className="button button-primary" type="submit">Find my escape<ArrowUpRight size={20} /></button></form>
 }
 
+function HeroScrollShowcase({ activeHeroImage, heroRef }) {
+  return <section className="hero" ref={heroRef} aria-label="Travel inspiration">
+    <div className="hero-stage">
+      {heroSlides.map((slide, index) => <img key={slide.src} className={`hero-image${index === activeHeroImage ? ' is-active' : ''}`} src={slide.src} alt={slide.alt} aria-hidden={index !== activeHeroImage} fetchPriority={index === 0 ? 'high' : 'auto'} />)}
+      <div className="hero-shade" />
+      <div className="hero-content"><div className="hero-eyebrow"><span /> A WORLD OF POSSIBILITIES</div><h1>Less ordinary.<br />More <em>elsewhere.</em></h1><p>Go where you feel a little more alive.<br />Thoughtful journeys. Beautiful places. Your kind of travel.</p><div className="button-row"><Link to="/packages" className="button button-cream">Explore packages<ArrowUpRight size={18} /></Link><WhatsAppLink className="hero-whatsapp">Let’s talk travel</WhatsAppLink></div><div className="hero-footnote"><span className="tiny-compass">✳</span><span>Made for the curious.<br /><strong>Planned around you.</strong></span></div></div>
+      <div className="hero-side-note"><span>LESS RUSH. MORE WONDER.</span><div /><span>{String(activeHeroImage + 1).padStart(2, '0')} / 03 | {heroSlides[activeHeroImage].label}</span></div>
+      <div className="hero-postcard"><span className="postcard-icon"><MoveUpRight size={21} /></span><div><small>YOUR NEXT CHAPTER</small><span>Somewhere by the sea.</span></div></div>
+      <a className="hero-scroll" href="#discover" aria-label="Scroll to popular destinations"><ArrowDown size={18} /></a>
+    </div>
+    <div className="hero-scroll-track" aria-hidden="true">{heroSlides.map(slide => <div className="hero-scroll-marker" key={slide.src} />)}</div>
+  </section>
+}
+
 export default function Home() {
   const [category, setCategory] = useState('All trips')
+  const [activeHeroImage, setActiveHeroImage] = useState(0)
+  const heroRef = useRef(null)
   const visiblePackages = packages.filter(item => category === 'All trips' || item.tags.includes(category)).slice(0, 3)
+
+  useEffect(() => {
+    const hero = heroRef.current
+    const stage = hero?.querySelector('.hero-stage')
+    const marker = hero?.querySelector('.hero-scroll-marker')
+    if (!hero || !stage || !marker || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    const updateHeroImage = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0
+        const heroStart = hero.getBoundingClientRect().top + window.scrollY - stickyTop
+        const progress = Math.max(0, window.scrollY - heroStart)
+        const nextImage = Math.min(heroSlides.length - 1, Math.floor(progress / marker.offsetHeight))
+        setActiveHeroImage(current => current === nextImage ? current : nextImage)
+      })
+    }
+
+    updateHeroImage()
+    window.addEventListener('scroll', updateHeroImage, { passive: true })
+    window.addEventListener('resize', updateHeroImage)
+
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', updateHeroImage)
+      window.removeEventListener('resize', updateHeroImage)
+    }
+  }, [])
   return <>
-    <section className="hero"><img className="hero-image" src="/images/hero-coast.webp" alt="An imagined lush tropical island curving around a turquoise lagoon" fetchPriority="high" /><div className="hero-shade" /><div className="hero-content"><div className="hero-eyebrow"><span /> A WORLD OF POSSIBILITIES</div><h1>Less ordinary.<br />More <em>elsewhere.</em></h1><p>Go where you feel a little more alive.<br />Thoughtful journeys. Beautiful places. Your kind of travel.</p><div className="button-row"><Link to="/packages" className="button button-cream">Explore packages<ArrowUpRight size={18} /></Link><WhatsAppLink className="hero-whatsapp">Let’s talk travel</WhatsAppLink></div><div className="hero-footnote"><span className="tiny-compass">✳</span><span>Made for the curious.<br /><strong>Planned around you.</strong></span></div></div><div className="hero-side-note"><span>LESS RUSH. MORE WONDER.</span><div /><span>01 / THE GREAT ESCAPE</span></div><div className="hero-postcard"><span className="postcard-icon"><MoveUpRight size={21} /></span><div><small>YOUR NEXT CHAPTER</small><span>Somewhere by the sea.</span></div></div><a className="hero-scroll" href="#discover" aria-label="Scroll to popular destinations"><ArrowDown size={18} /></a></section>
+    <HeroScrollShowcase activeHeroImage={activeHeroImage} heroRef={heroRef} />
     <div className="container finder-container"><TripFinder /></div>
     <div className="travel-values container"><span><Compass size={17} />Thoughtfully planned</span><span><Heart size={17} />Personal to you</span><span><UsersRound size={17} />A human touch</span><span><Sparkles size={17} />Room for the unexpected</span></div>
 
