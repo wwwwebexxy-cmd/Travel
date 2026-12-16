@@ -26,3 +26,45 @@
 .hero-scroll-marker{height:75svh;pointer-events:none}
 .hero-scroll{display:grid}
 @media(prefers-reduced-motion:reduce){.hero-image{transition:none}.hero-stage{position:relative;top:auto}.hero-scroll-track{display:none}.hero-image:not(.is-active){display:none}}
+
+/* Keep the home hero legible and clear of its support card on compact screens. */
+@media(max-width:760px){
+  .hero{--hero-stage-height:clamp(420px,calc(100svh - var(--hero-header-height)),760px)}
+  .hero-content{width:min(calc(100% - 40px),620px);padding:clamp(48px,8svh,76px) 0 112px}
+  .hero h1{font-size:clamp(36px,10vw,76px);line-height:1;margin-top:clamp(18px,4vw,28px);text-wrap:pretty}
+  .hero-content>p{max-width:440px;font-size:12px;line-height:1.7;margin-top:clamp(18px,4vw,26px)}
+  .hero .button-row{gap:clamp(12px,3vw,22px);margin-top:clamp(22px,4vw,32px)}
+  .hero .button{max-width:100%;font-size:clamp(10px,1.6vw,12px);padding-inline:clamp(13px,3vw,18px)}
+  .hero-whatsapp{font-size:11px;min-height:40px}
+  .hero-postcard{right:16px;bottom:16px}
+}
+
+@media(max-width:480px){
+  .hero{--hero-stage-height:clamp(420px,calc(100svh - var(--hero-header-height)),720px)}
+  .hero-content{width:calc(100% - 36px);padding-bottom:104px}
+  .hero h1{font-size:clamp(36px,11vw,48px)}
+  .hero-content>p{max-width:360px;font-size:12px}
+  .hero .button-row{gap:10px}
+  .hero .button{font-size:10px;padding:12px 14px}
+  .hero-postcard{right:12px;bottom:12px;padding:9px 11px;gap:9px}
+  .hero-postcard div>span{font-size:17px}
+}
+
+@media(max-width:360px){
+  .hero-content{width:calc(100% - 32px);padding-top:48px;padding-bottom:96px}
+  .hero h1{font-size:clamp(34px,10.5vw,38px)}
+  .hero-content>p{font-size:11px;line-height:1.65}
+  .hero .button-row{align-items:flex-start;flex-direction:column;gap:7px}
+  .hero .button{min-height:44px}
+  .hero-whatsapp{min-height:36px}
+  .hero-postcard{padding:8px 10px}
+  .postcard-icon{width:27px;height:27px}
+  .hero-postcard small{font-size:6px}
+  .hero-postcard div>span{font-size:16px}
+}
+
+@media(max-height:560px) and (max-width:760px){
+  .hero{--hero-stage-height:calc(100svh - var(--hero-header-height))}
+  .hero-content{padding-top:36px;padding-bottom:48px}
+  .hero-postcard{display:none}
+}
